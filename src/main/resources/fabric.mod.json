@@ -17,6 +17,9 @@
     ],
     "client": [
       "com.example.headpataddon.client.HeadpatAddonClient"
+    ],
+    "little_maid_extension": [
+      "com.example.headpataddon.client.HeadpatExtension"
     ]
   },
   "mixins": [

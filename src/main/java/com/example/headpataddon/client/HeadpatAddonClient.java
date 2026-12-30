@@ -13,6 +13,13 @@ import org.lwjgl.glfw.GLFW;
 public class HeadpatAddonClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(HeadpatPayload.TYPE, (payload, context) -> {
+            var entity = context.player().level().getEntity(payload.entityId());
+            if (entity != null) {
+                HeadpatAnimation.start(entity.getId(), entity.tickCount);
+            }
+        });
+
         KeyMapping headpatKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.headpataddon.headpat",
                 InputConstants.Type.KEYSYM,
