@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "headpataddon",
+  "version": "${version}",
+  "name": "Headpat Addon",
+  "description": "Headpat feature for Touhou Little Maid: Orihime",
+  "authors": [
+    "You"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/headpataddon/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.headpataddon.HeadpatAddon"
+    ],
+    "client": [
+      "com.example.headpataddon.client.HeadpatAddonClient"
+    ]
+  },
+  "mixins": [
+    "headpataddon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~1.21.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "touhou_little_maid": "*"
+  }
+}
