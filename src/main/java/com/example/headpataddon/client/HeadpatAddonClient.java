@@ -1,11 +1,13 @@
 package com.example.headpataddon.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.example.headpataddon.HeadpatPayload;
+import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class HeadpatAddonClient implements ClientModInitializer {
@@ -19,9 +21,10 @@ public class HeadpatAddonClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (headpatKey.consumeClick()) {
-                if (client.player != null) {
-                    client.player.displayClientMessage(
-                            Component.literal("Headpat key pressed!"), true);
+                if (client.player != null
+                        && client.crosshairPickEntity instanceof EntityMaid maid
+                        && maid.isOwnedBy(client.player)) {
+                    ClientPlayNetworking.send(new HeadpatPayload(maid.getId()));
                 }
             }
         });
