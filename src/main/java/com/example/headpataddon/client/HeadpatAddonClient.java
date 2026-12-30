@@ -1,15 +1,29 @@
 package com.example.headpataddon.client;
 
-import com.example.headpataddon.HeadpatAddon;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
 
 public class HeadpatAddonClient implements ClientModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger(HeadpatAddon.MOD_ID);
-
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Headpat Addon client initialized");
+        KeyMapping headpatKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.headpataddon.headpat",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_H,
+                "key.categories.headpataddon"));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (headpatKey.consumeClick()) {
+                if (client.player != null) {
+                    client.player.displayClientMessage(
+                            Component.literal("Headpat key pressed!"), true);
+                }
+            }
+        });
     }
 }

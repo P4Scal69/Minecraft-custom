@@ -1,16 +1,37 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.16.3'
+    id 'net.fabricmc.fabric-loom' version '1.16.3'
 }
 
-version = '0.1.0'
-group = 'com.example'
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "${archives_base_name}"
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/headpataddon.accesswidener")
+    mixin {
+        defaultRefmapName = "headpataddon.refmap.json"
+    }
+    runs {
+        client {}
+        server {}
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.fabricmc.net/'
+    }
+}
 
 dependencies {
-    minecraft 'com.mojang:minecraft:1.21.1'
-    mappings loom.officialMojangMappings()
-    modImplementation 'net.fabricmc:fabric-loader:0.19.2'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.4+1.21.1'
-    modCompileOnly fileTree(dir: 'libs', include: '*.jar')
+    minecraft "com.mojang:minecraft:1.21.1"
+    implementation "net.fabricmc:fabric-api:0.116.19+1.21.1"
+    implementation files("libs/touhoulittlemaid-fabric-0.8.5-neo1.5.4+mc1.21.1.jar")
+    runtimeOnly "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:0.116.19+1.21.1"
 }
 
 java {
